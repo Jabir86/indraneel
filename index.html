@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitter &amp; Mechanic Motor Vehicle | Demo</title>
+    <style>
+        :root {
+            --red: #dc2626;
+            --red-dark: #991b1b;
+            --red-soft: #fef2f2;
+            --green: #16a34a;
+            --green-dark: #166534;
+            --green-soft: #f0fdf4;
+            --text: #1c1917;
+            --muted: #78716c;
+            --bg: #fafaf9;
+            --line: #e7e5e4;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ---------- Top stripe ---------- */
+        .top-stripe { height: 6px; background: linear-gradient(90deg, var(--red) 0 50%, var(--green) 50% 100%); }
+
+        /* ---------- Title band ---------- */
+        .band {
+            display: grid;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 40px 24px;
+        }
+        .band .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--red);
+        }
+        .band .kicker::before { content: ''; width: 28px; height: 3px; background: var(--red); }
+        .band h1 { margin: 8px 0 0; font-size: 2.2rem; line-height: 1.15; }
+        .band h1 em { font-style: normal; color: var(--green); }
+
+        .band h1 .amp { color: var(--red); }
+
+        /* ---------- Trade blocks (list layout, no cards) ---------- */
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 10px 40px 50px; }
+
+        .trade { margin-top: 34px; }
+        .trade-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--text);
+        }
+        .trade-head h2 { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 12px; }
+        .trade-head h2 .code {
+            font-size: 0.7rem;
+            background: var(--text);
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+        }
+        .syllabus-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .syllabus-link:hover { text-decoration: underline; }
+
+        .row {
+            display: grid;
+            grid-template-columns: 56px 170px 1fr auto;
+            align-items: center;
+            gap: 22px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+            animation: fadeIn 0.3s ease both;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+        .row:hover { background: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent); }
+
+        .row .idx { font-size: 1.8rem; font-weight: 800; color: #d6d3d1; text-align: center; }
+        .row.theory:hover .idx { color: var(--red); }
+        .row.practical:hover .idx { color: var(--green); }
+
+        .row .thumb {
+            width: 170px;
+            aspect-ratio: 1018 / 632;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #e7e5e4;
+            display: block;
+        }
+        .row .info h3 { margin: 6px 0 0; font-size: 1.05rem; }
+        .row .info { display: flex; align-items: center; height: 100%; }
+        .tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 3px;
+        }
+        .tag.theory { background: var(--red-soft); color: var(--red-dark); }
+        .tag.practical { background: var(--green-soft); color: var(--green-dark); }
+
+        .learn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: gap 0.2s, filter 0.2s;
+        }
+        .learn:hover { gap: 14px; filter: brightness(1.05); }
+        .row.theory .learn { background: var(--red); }
+        .row.practical .learn { background: var(--green); }
+        .learn.soon { background: #a8a29e !important; }
+
+        .empty { padding: 40px 0; text-align: center; color: var(--muted); }
+
+        /* ---------- Footer — simple, left aligned ---------- */
+        footer {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 40px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--line);
+        }
+        /* Footer logo */
+        footer .logo { display: flex; align-items: center; }
+        footer .logo img { height: 90px; width: auto; display: block; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px; left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--text);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+        }
+        .toast { visibility: hidden; }
+        .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
+
+        /* ---------- Mobile ---------- */
+        @media (max-width: 768px) {
+            .band { grid-template-columns: 1fr; padding: 28px 16px 18px; }
+            .band h1 { font-size: 1.6rem; }
+            main { padding: 0 16px 40px; }
+            .row { grid-template-columns: 96px 1fr; gap: 14px; }
+            .row .idx { display: none; }
+            .row .thumb { width: 96px; }
+            .row .action { grid-column: 1 / -1; }
+            .learn { width: 100%; justify-content: center; }
+            .trade-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+            footer { padding: 18px 16px 24px; flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-stripe"></div>
+
+    <section class="band">
+        <div>
+            <div class="kicker">ITI TRADE COURSES</div>
+            <h1>Fitter <span class="amp">&amp;</span> <em>Mechanic Motor Vehicle</em></h1>
+        </div>
+    </section>
+
+    <main id="list"></main>
+
+    <footer>
+        <div class="logo"><img src="web/indraneel_technologies_transparent.png" alt="Indraneel Technologies"></div>
+        <div>&copy; 2026 Indraneel Technologies. All rights reserved.</div>
+    </footer>
+
+    <div class="toast" id="toast">🚧 Coming Soon — this subject is under development.</div>
+
+    <script>
+        // All images and PDFs are loaded from the local assets folder (no external links).
+        const SYL = "web/";
+        const IMG = "web/";
+
+        // Add a new trade here and it appears on the page automatically.
+        const trades = {
+            fitter: {
+                title: "Fitter",
+                code: "FIT",
+                folder: "fitter/",
+                syllabus: SYL + "Fitter.pdf",
+                subjects: [
+                    { id: "LE-ITI-TH-01", name: "Trade Theory",    cat: "theory",    img: IMG + "fitter_theory.jpg", url: "fitter/theory/fitter_theory.html" },
+                    { id: "LE-ITI-PR-01", name: "Trade Practical", cat: "practical", img: IMG + "fitter_practical.jpg", url: "fitter/practical/fitter_practical.html" }
+                ]
+            },
+            mmv: {
+                title: "Mechanic Motor Vehicle",
+                code: "MMV",
+                folder: "mechanic_motor_vehicle/",
+                syllabus: SYL + "Mechanic_Motor_Vehicle.pdf",
+                subjects: [
+                    { id: "LE-ITI-TH-07", name: "Trade Theory",    cat: "theory",    img: IMG + "mmv_theory.jpg", url: "mechanic_motor_vehicle/theory/mmv_theory.html" },
+                    { id: "LE-ITI-PR-07", name: "Trade Practical", cat: "practical", img: IMG + "mmv_practical.jpg", url: "mechanic_motor_vehicle/practical/mmv_practical.html" }
+                ]
+            }
+            // Add comingSoon: true to a subject to show a Coming Soon button
+        };
+
+        const catLabel = { theory: "THEORY", practical: "PRACTICAL" };
+        function render() {
+            let html = "";
+            Object.values(trades).forEach(t => {
+                const list = t.subjects;
+                html += `
+                <section class="trade">
+                    <div class="trade-head">
+                        <h2><span class="code">${t.code}</span>${t.title.toUpperCase()}</h2>
+                        <a class="syllabus-link" href="${t.syllabus}" target="_blank">📄 View Syllabus</a>
+                    </div>
+                    ${list.map((s, i) => `
+                    <div class="row ${s.cat}" style="animation-delay:${i * 50}ms">
+                        <div class="idx">${String(i + 1).padStart(2, "0")}</div>
+                        <img class="thumb" src="${s.img}" alt="${t.title} ${s.name}" loading="lazy">
+                        <div class="info">
+                            <div class="tags">
+                                <span class="tag ${s.cat}">${catLabel[s.cat]}</span>
+                            </div>
+                        </div>
+                        <div class="action">
+                            ${s.comingSoon
+                                ? `<button class="learn soon" onclick="showToast()">Coming Soon</button>`
+                                : `<a class="learn" href="${s.url}">View Course <span>→</span></a>`}
+                        </div>
+                    </div>`).join("")}
+                </section>`;
+            });
+            document.getElementById("list").innerHTML = html || `<div class="empty">No subjects found.</div>`;
+        }
+
+        function showToast() {
+            const t = document.getElementById("toast");
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2500);
+        }
+
+        render();
+    </script>
+
+</body>
+</html>
