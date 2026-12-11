@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diesel Fuel System</title>
+<style>
+  /* THEME — change these colours to restyle the page */
+  :root {
+    --red: #dc2626; --red-dark: #991b1b; --red-soft: #fef2f2;
+    --green: #16a34a; --green-dark: #166534; --green-soft: #f0fdf4;
+    --amber-soft: #fffbeb;
+    --text: #1c1917; --muted: #57534e; --bg: #fafaf9; --line: #e7e5e4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  /* Chapter header */
+  .chapter-head { background: #fff; border-bottom: 1px solid var(--line); padding: 26px 24px 22px; }
+  .head-grid { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; color: var(--red); text-transform: uppercase; }
+  .kicker::before { content: ''; width: 24px; height: 3px; background: var(--red); }
+  .chapter-head h1 { font-size: 1.9rem; line-height: 1.25; margin: 6px 0 12px; }
+  .chapter-head h1 em { font-style: normal; color: var(--green); }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+  ul.topics > li::before { display: none; }
+  ul.topics > li { padding: 3px 10px; margin: 0; }
+  .topics li { font-size: 0.78rem; font-weight: 600; background: var(--green-soft); color: var(--green-dark); padding: 3px 10px; border-radius: 20px; }
+  .head-grid img { width: 100%; border-radius: 50%; }
+
+  main { padding: 0 24px 50px; }
+  section.block { padding-top: 34px; }
+  section.block > h2 { display: flex; align-items: center; gap: 12px; font-size: 1.35rem; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--text); }
+  section.block > h2 .num { font-size: 0.75rem; background: var(--red); color: #fff; padding: 3px 9px; border-radius: 3px; letter-spacing: 1px; }
+  h3 { font-size: 1.08rem; margin: 22px 0 8px; color: var(--green-dark); display: flex; align-items: center; gap: 8px; }
+  h3::before { content: ''; width: 6px; height: 18px; background: var(--green); border-radius: 2px; }
+  p { margin-bottom: 12px; }
+
+  /* Bullet lists */
+  ul { list-style: none; margin: 0 0 14px; }
+  ul > li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+  ul > li::before { content: ''; position: absolute; left: 4px; top: 0.62em; width: 0; height: 0; border-left: 9px solid var(--red); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  ul.sub { margin: 6px 0 0; }
+  ul.sub > li { padding-left: 22px; margin-bottom: 4px; }
+  ul.sub > li::before { border: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--green); left: 6px; top: 0.7em; }
+
+  /* Figures */
+  figure { margin: 18px 0 24px; text-align: center; }
+  figure img { max-width: 100%; height: auto; display: inline-block; border-radius: 6px; background: #fff; }
+  figure.small img { max-width: 440px; width: 100%; }
+  figcaption { margin-top: 8px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  figcaption b { color: var(--red-dark); }
+
+  /* Video */
+  .video { max-width: 720px; margin: 18px auto 26px; border-radius: 8px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .vbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--text); color: #fff; padding: 8px 12px; }
+  .vtitle { font-weight: 700; font-size: 0.9rem; }
+  .vlang button { border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #fff; font: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; cursor: pointer; margin-left: 4px; }
+  .vlang button.on { background: var(--green); border-color: var(--green); }
+  /* Player takes the real size of the video (720 x 576), never stretched or cropped */
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 788 / 576; background: #000; }
+
+  /* Boxes */
+  .box { border-radius: 6px; padding: 12px 16px; margin: 16px 0; border-left: 5px solid; }
+  .box .box-title { font-weight: 800; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+  .box p { margin: 0; }
+  .box.safety { background: var(--red-soft); border-color: var(--red); } .box.safety .box-title { color: var(--red-dark); }
+  .box.tip { background: var(--amber-soft); border-color: #f59e0b; } .box.tip .box-title { color: #b45309; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 16px auto 22px; max-width: 720px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+  th, td { padding: 10px 14px; border: 1px solid var(--line); text-align: center; }
+  th { background: var(--green-dark); color: #fff; }
+  tr:nth-child(even) td { background: var(--green-soft); }
+
+  .missing { display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 20px; background: #f5f5f4; border: 2px dashed #d6d3d1; border-radius: 6px; color: var(--muted); font-size: 0.85rem; }
+  .end { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 26px 0 0; }
+  .end::before { content: ''; display: block; width: 80px; height: 3px; margin: 0 auto 10px; background: linear-gradient(90deg, var(--red) 50%, var(--green) 50%); }
+
+  /* Text beside picture (as in the PDF) */
+  .split { display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: center; margin: 6px 0 18px; }
+  .split figure { margin: 0; }
+  .split figure img { width: auto; max-width: 100%; max-height: 240px; object-fit: contain; }
+  figcaption.top { margin: 0 0 6px; font-weight: 700; color: var(--text); }
+
+  @media (max-width: 700px) {
+    .split { grid-template-columns: 1fr; }
+    .split figure img { max-width: 280px; }
+    .chapter-head { padding: 20px 16px; }
+    .head-grid { grid-template-columns: 1fr; }
+    .head-grid img { display: none; }
+    .chapter-head h1 { font-size: 1.45rem; }
+    main { padding: 0 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     THEORY CHAPTER PAGE (no tabs) — text taken from Lesson_1_Chapter_1.pdf
+     • Pictures:  ../images/L1C1/figNN.png  (images folder)
+     • Videos:    ../videos/CODE.mp4 and CODE_H.mp4 (videos folder)
+     • To edit: change the text inside the <li>, <h3>, <figcaption> tags.
+     • To add a picture/video/table, copy an existing block and change it.
+     ===================================================================== -->
+
+<header class="chapter-head">
+  <div class="wrap head-grid">
+    <div>
+      <h1>Diesel Fuel <em>System</em></h1>
+      <ul class="topics"><li>Fuel Injection Pump</li><li>Working of a F.I.P</li><li>Distributor Type F.I.P</li><li>Governor</li></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ============ SECTION 1: Fuel Injection Pump ============ -->
+<section class="block">
+<h2><span class="num">01</span> Fuel Injection Pump</h2>
+<h3>Function of the F.I.P</h3>
+<ul>
+  <li>Fuel injection pumps are designed to deliver a specific quantity of fuel to the combustion chamber through an injector at a specific time.</li>
+</ul>
+<h3>Types of F.I.Ps</h3>
+<ul>
+  <li>There are two types of F.I.Ps.
+    <ul class="sub"><li>In-line pump</li><li>Distributor or rotary type pump</li></ul>
+  </li>
+  <li>The in-line pump has a plunger and barrel assembly for each cylinder of the engine.</li>
+  <li>The assemblies are grouped together in one housing that resembles the cylinders of an engine block.</li>
+  <li>The distributor or rotary type of fuel injection pump has a single pumping element which supplies fuel to all the cylinders.</li>
+  <li>Distribution to the individual injector is effected by a rotor having a single inlet and delivery, in turn to the appropriate number of outlets.</li>
+  <li>This is done with the help of the rotor, cylindrical plungers and drilled holes in the bore.</li>
+</ul>
+</section>
+
+<!-- ============ SECTION 2: Working of a Fuel Injection Pump ============ -->
+<section class="block">
+<h2><span class="num">02</span> Working of a Fuel Injection Pump</h2>
+<!-- VIDEO — files from the videos folder: ITI.MMV1.1.1.1.mp4 (English) and ITI.MMV1.1.1.1_H.mp4 (Hindi) -->
+<div class="video" data-en="../videos/ITI.MMV1.1.1.1.mp4" data-hi="../videos/ITI.MMV1.1.1.1_H.mp4">
+  <div class="vbar"><span class="vtitle">▶ In-line Fuel Injection Pump System</span>
+    <span class="vlang"><button class="on" data-lang="en">English</button><button data-lang="hi">Hindi</button></span></div>
+  <video controls controlsList="nodownload" preload="metadata" poster="../thumb/ITI.MMV1.1.1.1.jpg">
+    <source src="../videos/ITI.MMV1.1.1.1.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="split">
+<div class="split-text">
+<ul>
+  <li>When the plunger is at its bottom position, fuel enters through the barrel’s inlet port from the feed pump, fills the space above the plunger in the barrel, and the excess fuel flows out through the spill port.</li>
+  <li>In a primed system, the barrel, all the pipes and the entire system are filled with the fuel.</li>
+  <li>As the plunger rises up due to the cam operation, a certain amount of fuel is pushed out of the barrel through the ports.</li>
+  <li>As soon as the ports are closed by the plunger, the flow of fuel is stopped into the barrel and the fuel above the plunger in the barrel is trapped and is pressurized.</li>
+</ul>
+</div>
+<figure><figcaption class="top">Working of F.I.P.</figcaption><img src="../images/L1C1/working-of-fip.png" alt="Working of F.I.P."></figure>
+</div>
+<div class="split">
+<div class="split-text">
+<ul>
+  <li>This pressure lifts the fuel delivery valve and the fuel enters the fuel line which is connected to the injector.</li>
+  <li>The pressure increases to as high as 400 to 700 bar (kgf/cm²).</li>
+  <li>As the pipe connecting the injector is already full of fuel, the extra fuel which is being pumped causes a rise in the pressure throughout the line and lifts the injector valve.</li>
+  <li>This permits the fuel to be sprayed into the combustion chamber in a fine mist form.</li>
+</ul>
+</div>
+<figure><figcaption class="top">In-line fuel injection pump</figcaption><img src="../images/L1C1/in-line-fip.png" alt="In-line fuel injection pump"></figure>
+</div>
+<div class="split">
+<div class="split-text">
+<ul>
+  <li>It continues until the lower edge of the helical groove in the plunger uncovers the port in the barrel.</li>
+  <li>As soon as the port is uncovered, the fuel bypasses downwards through the vertical slot and flows to the port.</li>
+  <li>This causes a drop in pressure and the delivery valve closes under its spring’s pressure, with the consequent drop in the pressure in the fuel line connecting the injector.</li>
+</ul>
+</div>
+<figure><figcaption class="top">Plunger and barrel</figcaption><img src="../images/L1C1/plunger-barrel.png" alt="Plunger and barrel"></figure>
+</div>
+</section>
+
+<!-- ============ SECTION 3: Constructional Features of a Distributor Type F.I.P ============ -->
+<section class="block">
+<h2><span class="num">03</span> Constructional Features of a Distributor Type F.I.P</h2>
+<div class="split">
+<div class="split-text">
+<ul>
+  <li>It has a single pumping element, which serves all cylinders.</li>
+  <li>Distribution to the individual injectors is effected by a rotor having a single inlet, and delivering in turn to the appropriate number of outlets.</li>
+  <li>This ensures both uniformity of delivery to all injectors and in-built and exact uniformity of interval between successive injections.</li>
+  <li>There are no adjustments to be made or maintained.</li>
+</ul>
+</div>
+<figure><figcaption class="top">Distributor type F.I.P</figcaption><img src="../images/L1C1/distributor-fip.png" alt="Distributor type F.I.P"></figure>
+</div>
+<ul>
+  <li>The pumping element consists of two plain opposed cylindrical plungers in a diametrical hole in the rotor head, an extension of which forms the distributor.</li>
+  <li>An axial hole drilled in this extension connects the pumping chamber with a radial hole which registers in turn with radial delivery ports.</li>
+  <li>One for each cylinder of the engine, in a steel sleeve in the ‘hydraulic head’, which is in an aluminium housing containing also the governor and control mechanism.</li>
+</ul>
+<h3>Types of fuel injection system</h3>
+<ul>
+  <li>There are two types of fuel injection system for diesel engines.
+    <ul class="sub"><li>Air blast injection</li><li>Mechanical injection</li></ul>
+  </li>
+</ul>
+</section>
+
+<!-- ============ SECTION 4: Governor ============ -->
+<section class="block">
+<h2><span class="num">04</span> Governor</h2>
+<ul>
+  <li>In petrol engines, only the carburettor controls both air and fuel delivery at various speed and load conditions.</li>
+  <li>In diesel engines the fuel delivered depends independently on the injection pump characteristic, and air intake on the engine.</li>
+  <li>The air intake decreases with speed of the engine, whereas the pump having a rising characteristic, results in over injection at higher speeds.</li>
+  <li>At idling, the engine speed is less, the fuel delivered is also less when actually more fuel is required; as a result the engine will stop.</li>
+  <li>Similarly with increased load on the engine, the fuel delivered by the pump also increases, causing excessive carbon deposits and high exhaust temperature.</li>
+  <li>A reduction of engine load will cause the speed to overshoot to dangerous values.</li>
+  <li>A governor is, therefore, a necessity in case of diesel engines to control the fuel injected to ensure optimum conditions at all speeds and loads within the range specified.</li>
+</ul>
+<h3>Types of governor</h3>
+<ul>
+  <li><strong>Based on method of operation</strong>
+    <ul class="sub"><li>Mechanical governor</li><li>Pneumatic governor</li><li>Hydraulic governor</li></ul>
+  </li>
+  <li><strong>Based on principle of governing</strong>
+    <ul class="sub"><li>Maximum speed governor</li><li>All speed governor</li></ul>
+  </li>
+</ul>
+</section>
+
+<div class="end">End of chapter</div>
+</div>
+</main>
+
+<script>
+  // English / Hindi switch for each video
+  document.querySelectorAll('.video').forEach(function (box) {
+    var v = box.querySelector('video');
+    box.querySelectorAll('.vlang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        box.querySelectorAll('.vlang button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        v.querySelector('source').src = box.getAttribute('data-' + b.getAttribute('data-lang'));
+        v.load();
+      });
+    });
+    v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    // Fit the player exactly to the video's own shape
+    v.addEventListener('loadedmetadata', function () { if (v.videoWidth && v.videoHeight) v.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight; });
+  });
+  // Show a clear box if a picture is missing
+  document.querySelectorAll('figure img').forEach(function (img) {
+    function miss() { var d = document.createElement('div'); d.className = 'missing'; d.textContent = 'File not found: ' + img.getAttribute('src'); img.replaceWith(d); }
+    img.addEventListener('error', miss);
+    if (img.complete && img.naturalWidth === 0) miss();
+  });
+</script>
+</body>
+</html>
